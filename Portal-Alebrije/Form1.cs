@@ -70,6 +70,14 @@ namespace Portal_Alebrije
         {
             Clientes clientes = new Clientes();
             clientes.Show();
+            this.Hide();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Pagos pagos = new Pagos();  
+            pagos.Show();
+            this.Hide();
         }
     }
 }

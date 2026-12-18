@@ -34,12 +34,12 @@
             this.button8 = new System.Windows.Forms.Button();
             this.button7 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.button6 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
+            this.button4 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -134,42 +134,6 @@
             this.label1.TabIndex = 1;
             this.label1.Text = "PORTAL ALEBRIJE";
             // 
-            // button6
-            // 
-            this.button6.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.Location = new System.Drawing.Point(347, 297);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(129, 104);
-            this.button6.TabIndex = 14;
-            this.button6.Text = "CLIENTES";
-            this.button6.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Location = new System.Drawing.Point(190, 297);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(129, 104);
-            this.button4.TabIndex = 12;
-            this.button4.Text = "CLIENTES";
-            this.button4.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Location = new System.Drawing.Point(24, 297);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(129, 104);
-            this.button2.TabIndex = 10;
-            this.button2.Text = "COTIZACIONES";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Transparent;
@@ -179,6 +143,18 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(240, 263);
             this.panel3.TabIndex = 15;
+            // 
+            // button6
+            // 
+            this.button6.Cursor = System.Windows.Forms.Cursors.Default;
+            this.button6.FlatAppearance.BorderSize = 0;
+            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button6.Location = new System.Drawing.Point(347, 297);
+            this.button6.Name = "button6";
+            this.button6.Size = new System.Drawing.Size(129, 169);
+            this.button6.TabIndex = 14;
+            this.button6.Text = "OTROS";
+            this.button6.UseVisualStyleBackColor = true;
             // 
             // button5
             // 
@@ -196,6 +172,23 @@
             this.button5.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button5.UseVisualStyleBackColor = true;
             // 
+            // button4
+            // 
+            this.button4.BackgroundImage = global::Portal_Alebrije.Properties.Resources.pago;
+            this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button4.Cursor = System.Windows.Forms.Cursors.Default;
+            this.button4.FlatAppearance.BorderSize = 0;
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button4.Location = new System.Drawing.Point(190, 297);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(129, 169);
+            this.button4.TabIndex = 12;
+            this.button4.Text = "PAGOS";
+            this.button4.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
+            // 
             // button3
             // 
             this.button3.BackgroundImage = global::Portal_Alebrije.Properties.Resources.destinos;
@@ -211,6 +204,18 @@
             this.button3.Text = "DESTINOS";
             this.button3.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button3.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            this.button2.Cursor = System.Windows.Forms.Cursors.Default;
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Location = new System.Drawing.Point(24, 297);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(129, 169);
+            this.button2.TabIndex = 10;
+            this.button2.Text = "COTIZACIONES";
+            this.button2.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
