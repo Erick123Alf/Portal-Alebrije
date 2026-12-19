@@ -16,6 +16,8 @@ namespace Portal_Alebrije
         public Pagos()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
         }
 
         protected override void OnPaint(PaintEventArgs e)

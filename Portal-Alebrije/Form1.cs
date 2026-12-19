@@ -79,5 +79,19 @@ namespace Portal_Alebrije
             pagos.Show();
             this.Hide();
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Destinos destinos = new Destinos();
+            destinos.Show();
+            this.Hide();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            Agentes agentes = new Agentes();
+            agentes.Show();
+            this.Hide();
+        }
     }
 }

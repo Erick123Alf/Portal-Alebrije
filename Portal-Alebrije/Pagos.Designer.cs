@@ -53,12 +53,13 @@
             this.txtConcepto = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.dgvColegiaturas = new System.Windows.Forms.DataGridView();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.button5 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.label11 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvColegiaturas)).BeginInit();
             this.SuspendLayout();
@@ -134,7 +135,7 @@
             // 
             // txtAnio
             // 
-            this.txtAnio.Location = new System.Drawing.Point(312, 98);
+            this.txtAnio.Location = new System.Drawing.Point(309, 136);
             this.txtAnio.Name = "txtAnio";
             this.txtAnio.Size = new System.Drawing.Size(121, 20);
             this.txtAnio.TabIndex = 54;
@@ -142,7 +143,7 @@
             // 
             // txtMatricula
             // 
-            this.txtMatricula.Location = new System.Drawing.Point(96, 57);
+            this.txtMatricula.Location = new System.Drawing.Point(93, 95);
             this.txtMatricula.Name = "txtMatricula";
             this.txtMatricula.Size = new System.Drawing.Size(121, 20);
             this.txtMatricula.TabIndex = 53;
@@ -152,7 +153,7 @@
             // 
             this.lblMensaje.AutoSize = true;
             this.lblMensaje.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMensaje.Location = new System.Drawing.Point(40, 193);
+            this.lblMensaje.Location = new System.Drawing.Point(37, 213);
             this.lblMensaje.Name = "lblMensaje";
             this.lblMensaje.Size = new System.Drawing.Size(47, 13);
             this.lblMensaje.TabIndex = 51;
@@ -164,7 +165,7 @@
             this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.Color.Transparent;
             this.label9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label9.Location = new System.Drawing.Point(37, 147);
+            this.label9.Location = new System.Drawing.Point(34, 185);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(78, 13);
             this.label9.TabIndex = 50;
@@ -172,7 +173,7 @@
             // 
             // txtObservaciones
             // 
-            this.txtObservaciones.Location = new System.Drawing.Point(121, 144);
+            this.txtObservaciones.Location = new System.Drawing.Point(118, 182);
             this.txtObservaciones.Name = "txtObservaciones";
             this.txtObservaciones.Size = new System.Drawing.Size(761, 20);
             this.txtObservaciones.TabIndex = 49;
@@ -180,7 +181,7 @@
             // cmbMetodoPago
             // 
             this.cmbMetodoPago.FormattingEnabled = true;
-            this.cmbMetodoPago.Location = new System.Drawing.Point(735, 96);
+            this.cmbMetodoPago.Location = new System.Drawing.Point(732, 134);
             this.cmbMetodoPago.Name = "cmbMetodoPago";
             this.cmbMetodoPago.Size = new System.Drawing.Size(147, 21);
             this.cmbMetodoPago.TabIndex = 48;
@@ -190,7 +191,7 @@
             this.label8.AutoSize = true;
             this.label8.BackColor = System.Drawing.Color.Transparent;
             this.label8.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label8.Location = new System.Drawing.Point(676, 101);
+            this.label8.Location = new System.Drawing.Point(673, 139);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(53, 13);
             this.label8.TabIndex = 47;
@@ -199,7 +200,7 @@
             // cmbEstatus
             // 
             this.cmbEstatus.FormattingEnabled = true;
-            this.cmbEstatus.Location = new System.Drawing.Point(735, 54);
+            this.cmbEstatus.Location = new System.Drawing.Point(732, 92);
             this.cmbEstatus.Name = "cmbEstatus";
             this.cmbEstatus.Size = new System.Drawing.Size(147, 21);
             this.cmbEstatus.TabIndex = 46;
@@ -209,7 +210,7 @@
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label7.Location = new System.Drawing.Point(687, 59);
+            this.label7.Location = new System.Drawing.Point(684, 97);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(42, 13);
             this.label7.TabIndex = 45;
@@ -219,7 +220,7 @@
             // 
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label1.Location = new System.Drawing.Point(480, 89);
+            this.label1.Location = new System.Drawing.Point(477, 127);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(71, 29);
             this.label1.TabIndex = 44;
@@ -227,14 +228,14 @@
             // 
             // dtpVencimiento
             // 
-            this.dtpVencimiento.Location = new System.Drawing.Point(557, 97);
+            this.dtpVencimiento.Location = new System.Drawing.Point(554, 135);
             this.dtpVencimiento.Name = "dtpVencimiento";
             this.dtpVencimiento.Size = new System.Drawing.Size(87, 20);
             this.dtpVencimiento.TabIndex = 43;
             // 
             // txtMonto
             // 
-            this.txtMonto.Location = new System.Drawing.Point(523, 55);
+            this.txtMonto.Location = new System.Drawing.Point(520, 93);
             this.txtMonto.Name = "txtMonto";
             this.txtMonto.Size = new System.Drawing.Size(121, 20);
             this.txtMonto.TabIndex = 42;
@@ -244,7 +245,7 @@
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label5.Location = new System.Drawing.Point(480, 57);
+            this.label5.Location = new System.Drawing.Point(477, 95);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(37, 13);
             this.label5.TabIndex = 41;
@@ -255,7 +256,7 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label4.Location = new System.Drawing.Point(252, 101);
+            this.label4.Location = new System.Drawing.Point(249, 139);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(26, 13);
             this.label4.TabIndex = 40;
@@ -266,7 +267,7 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label3.Location = new System.Drawing.Point(252, 57);
+            this.label3.Location = new System.Drawing.Point(249, 95);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(27, 13);
             this.label3.TabIndex = 39;
@@ -275,7 +276,7 @@
             // cmbMes
             // 
             this.cmbMes.FormattingEnabled = true;
-            this.cmbMes.Location = new System.Drawing.Point(312, 54);
+            this.cmbMes.Location = new System.Drawing.Point(309, 92);
             this.cmbMes.Name = "cmbMes";
             this.cmbMes.Size = new System.Drawing.Size(121, 21);
             this.cmbMes.TabIndex = 38;
@@ -285,7 +286,7 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label2.Location = new System.Drawing.Point(37, 101);
+            this.label2.Location = new System.Drawing.Point(34, 139);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(53, 13);
             this.label2.TabIndex = 37;
@@ -293,7 +294,7 @@
             // 
             // txtConcepto
             // 
-            this.txtConcepto.Location = new System.Drawing.Point(96, 98);
+            this.txtConcepto.Location = new System.Drawing.Point(93, 136);
             this.txtConcepto.Name = "txtConcepto";
             this.txtConcepto.Size = new System.Drawing.Size(121, 20);
             this.txtConcepto.TabIndex = 36;
@@ -303,7 +304,7 @@
             this.label10.AutoSize = true;
             this.label10.BackColor = System.Drawing.Color.Transparent;
             this.label10.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label10.Location = new System.Drawing.Point(40, 57);
+            this.label10.Location = new System.Drawing.Point(37, 95);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(39, 13);
             this.label10.TabIndex = 35;
@@ -312,10 +313,20 @@
             // dgvColegiaturas
             // 
             this.dgvColegiaturas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvColegiaturas.Location = new System.Drawing.Point(40, 214);
+            this.dgvColegiaturas.Location = new System.Drawing.Point(40, 240);
             this.dgvColegiaturas.Name = "dgvColegiaturas";
-            this.dgvColegiaturas.Size = new System.Drawing.Size(862, 425);
+            this.dgvColegiaturas.Size = new System.Drawing.Size(862, 399);
             this.dgvColegiaturas.TabIndex = 33;
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.BackgroundImage = global::Portal_Alebrije.Properties.Resources.bfc05872_ea0b_4b85_8837_2515e68b639f;
+            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.panel1.Location = new System.Drawing.Point(888, 51);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(113, 113);
+            this.panel1.TabIndex = 59;
             // 
             // button5
             // 
@@ -383,21 +394,23 @@
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // panel1
+            // label11
             // 
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.BackgroundImage = global::Portal_Alebrije.Properties.Resources.bfc05872_ea0b_4b85_8837_2515e68b639f;
-            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panel1.Location = new System.Drawing.Point(888, 51);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(113, 113);
-            this.panel1.TabIndex = 59;
+            this.label11.AutoSize = true;
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 18.75F, System.Drawing.FontStyle.Bold);
+            this.label11.Location = new System.Drawing.Point(12, 51);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(107, 29);
+            this.label11.TabIndex = 60;
+            this.label11.Text = "PAGOS";
             // 
             // Pagos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1013, 651);
+            this.Controls.Add(this.label11);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
@@ -470,5 +483,6 @@
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label11;
     }
 }
