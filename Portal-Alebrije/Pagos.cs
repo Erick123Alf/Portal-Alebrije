@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.IO;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace Portal_Alebrije
@@ -13,6 +14,10 @@ namespace Portal_Alebrije
     {
         private const string TextoViajero = "N° Viajero";
         private const string TextoAnio = "Ingrese Año...";
+        private static readonly Color Azul = Color.FromArgb(59, 91, 255);
+        private static readonly Color AzulSeleccion = Color.FromArgb(79, 64, 230);
+        private static readonly Font FuenteCelda = new Font("Segoe UI", 9.5f);
+        private static readonly Font FuenteEncabezado = new Font("Segoe UI", 9.5f, FontStyle.Bold);
         private int filaImpresion;
 
         public Pagos()
@@ -35,6 +40,7 @@ namespace Portal_Alebrije
             dgvPagos.MultiSelect = false;
             dgvPagos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPagos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            EstilizarTabla();
 
             // Label de mensajes: entre Observaciones y la tabla
             lblMensaje.Parent = this;
@@ -83,6 +89,122 @@ namespace Portal_Alebrije
         {
             string valor = txtViajero.Text.Trim();
             return valor == TextoViajero ? "" : valor;
+        }
+
+        // ---------- Estilo de la tabla ----------
+        private void EstilizarTabla()
+        {
+            typeof(DataGridView).InvokeMember("DoubleBuffered",
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.SetProperty,
+                null, dgvPagos, new object[] { true });
+
+            dgvPagos.BorderStyle = BorderStyle.None;
+            dgvPagos.BackgroundColor = Color.White;
+            dgvPagos.GridColor = Color.FromArgb(226, 230, 242);
+            dgvPagos.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvPagos.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvPagos.RowHeadersVisible = false;
+            dgvPagos.EnableHeadersVisualStyles = false;
+            dgvPagos.AllowUserToResizeRows = false;
+            dgvPagos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvPagos.ColumnHeadersHeight = 38;
+            dgvPagos.RowTemplate.Height = 34;
+
+            dgvPagos.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+            {
+                BackColor = Azul,
+                ForeColor = Color.White,
+                Font = FuenteEncabezado,
+                Alignment = DataGridViewContentAlignment.MiddleLeft,
+                Padding = new Padding(10, 0, 8, 0),
+                SelectionBackColor = Azul,
+                SelectionForeColor = Color.White
+            };
+
+            dgvPagos.DefaultCellStyle = new DataGridViewCellStyle
+            {
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(34, 38, 58),
+                Font = FuenteCelda,
+                SelectionBackColor = AzulSeleccion,
+                SelectionForeColor = Color.White,
+                Padding = new Padding(10, 0, 8, 0),
+                Alignment = DataGridViewContentAlignment.MiddleLeft
+            };
+
+            dgvPagos.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle
+            {
+                BackColor = Color.FromArgb(240, 243, 255),
+                ForeColor = Color.FromArgb(34, 38, 58),
+                Font = FuenteCelda,
+                SelectionBackColor = AzulSeleccion,
+                SelectionForeColor = Color.White,
+                Padding = new Padding(10, 0, 8, 0)
+            };
+
+            dgvPagos.DataBindingComplete += (s, e) => AjustarColumnas();
+            dgvPagos.CellFormatting += ColorearEstatus;
+        }
+
+        private void AjustarColumnas()
+        {
+            void Centrar(string columna)
+            {
+                if (dgvPagos.Columns.Contains(columna))
+                    dgvPagos.Columns[columna].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            }
+
+            void Peso(string columna, float peso)
+            {
+                if (dgvPagos.Columns.Contains(columna))
+                    dgvPagos.Columns[columna].FillWeight = peso;
+            }
+
+            Centrar("IdPago");
+            Centrar("Agente");
+            Centrar("Mes");
+            Centrar("Año");
+            Centrar("Estatus");
+            Centrar("Método");
+
+            if (dgvPagos.Columns.Contains("Monto"))
+            {
+                dgvPagos.Columns["Monto"].DefaultCellStyle.Format = "N2";
+                dgvPagos.Columns["Monto"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
+            if (dgvPagos.Columns.Contains("Vence"))
+                dgvPagos.Columns["Vence"].DefaultCellStyle.Format = "dd/MM/yyyy";
+
+            Peso("IdPago", 46);
+            Peso("Viajero", 70);
+            Peso("Agente", 52);
+            Peso("Concepto", 90);
+            Peso("Mes", 78);
+            Peso("Año", 52);
+            Peso("Monto", 72);
+            Peso("Vence", 88);
+            Peso("Estatus", 78);
+            Peso("Método", 78);
+            Peso("Observaciones", 140);
+        }
+
+        private void ColorearEstatus(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvPagos.Columns[e.ColumnIndex].Name != "Estatus" || e.Value == null)
+                return;
+
+            Color color;
+            switch (Convert.ToString(e.Value))
+            {
+                case "Pagado": color = Color.FromArgb(18, 138, 78); break;
+                case "Pendiente": color = Color.FromArgb(176, 104, 0); break;
+                case "Vencido": color = Color.FromArgb(186, 38, 48); break;
+                default: return;
+            }
+
+            e.CellStyle.ForeColor = color;
+            e.CellStyle.Font = FuenteEncabezado;
+            e.CellStyle.SelectionForeColor = Color.White;
         }
 
         // ---------- Mostrar pagos ----------
