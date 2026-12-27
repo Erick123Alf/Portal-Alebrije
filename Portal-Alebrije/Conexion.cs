@@ -1,16 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data.SqlClient;
+using System.Windows.Forms;
 
 namespace Portal_Alebrije
 {
-    internal class Conexion
+    public static class Conexion
     {
-        public Conexion() { 
+        private const string Cadena = @"Server=(localdb)\MSSQLLocalDB;Database=PortalDB;Integrated Security=true";
 
-            
+        public static SqlConnection ObtenerConexion()
+        {
+            return new SqlConnection(Cadena);
+        }
+
+        public static void ProbarConexion()
+        {
+            using (SqlConnection conexion = ObtenerConexion())
+            {
+                try
+                {
+                    conexion.Open();
+                    MessageBox.Show("Conexión exitosa a la base de datos.");
+                }
+                catch (SqlException ex)
+                {
+                    MessageBox.Show($"Error al conectar a la base de datos: {ex.Message}");
+                }
+            }
         }
     }
 }

@@ -20,7 +20,23 @@ namespace Portal_Alebrije
             this.ResizeRedraw = true;
         }
 
+        private GraphicsPath RoundedRect(Rectangle r, int radius)
+        {
+            int d = radius * 2;
+            var path = new GraphicsPath();
+            path.AddArc(r.X, r.Y, d, d, 180, 90);
+            path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+            path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
 
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            Region = new Region(RoundedRect(new Rectangle(0, 0, Width, Height), 20));
+        }
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
@@ -66,6 +82,20 @@ namespace Portal_Alebrije
         {
             Form1 form1 = new Form1();
             form1.Show();
+            this.Hide();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ViajesInternacional viajesInternacionales = new ViajesInternacional();
+            viajesInternacionales.Show();
+            this.Hide();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ViajesNacional viajesNacionales = new ViajesNacional();
+            viajesNacionales.Show();
             this.Hide();
         }
     }

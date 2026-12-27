@@ -16,7 +16,12 @@ namespace Portal_Alebrije
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            using (var splash = new Splash())
+            {
+                splash.ShowDialog();
+            }
+
+            Application.Run(new Form1());       
         }
     }
 }

@@ -34,11 +34,10 @@
             this.button8 = new System.Windows.Forms.Button();
             this.button7 = new System.Windows.Forms.Button();
             this.txtAnio = new System.Windows.Forms.TextBox();
-            this.txtMatricula = new System.Windows.Forms.TextBox();
-            this.lblMensaje = new System.Windows.Forms.Label();
+            this.txtViajero = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
             this.txtObservaciones = new System.Windows.Forms.TextBox();
-            this.cmbMetodoPago = new System.Windows.Forms.ComboBox();
+            this.cmbMetPago = new System.Windows.Forms.ComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.cmbEstatus = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -52,16 +51,20 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtConcepto = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.dgvColegiaturas = new System.Windows.Forms.DataGridView();
+            this.dgvPagos = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnPDF = new System.Windows.Forms.Button();
+            this.btnPagar = new System.Windows.Forms.Button();
+            this.btnBuscar = new System.Windows.Forms.Button();
+            this.btnGuardar = new System.Windows.Forms.Button();
+            this.btnEliminar = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
+            this.button6 = new System.Windows.Forms.Button();
+            this.label12 = new System.Windows.Forms.Label();
+            this.txtIdAgente = new System.Windows.Forms.TextBox();
+            this.lblMensaje = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvColegiaturas)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPagos)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
@@ -141,31 +144,20 @@
             this.txtAnio.TabIndex = 54;
             this.txtAnio.Text = "Ingrese Año...";
             // 
-            // txtMatricula
+            // txtViajero
             // 
-            this.txtMatricula.Location = new System.Drawing.Point(93, 95);
-            this.txtMatricula.Name = "txtMatricula";
-            this.txtMatricula.Size = new System.Drawing.Size(121, 20);
-            this.txtMatricula.TabIndex = 53;
-            this.txtMatricula.Text = "N° Viajero";
-            // 
-            // lblMensaje
-            // 
-            this.lblMensaje.AutoSize = true;
-            this.lblMensaje.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMensaje.Location = new System.Drawing.Point(37, 213);
-            this.lblMensaje.Name = "lblMensaje";
-            this.lblMensaje.Size = new System.Drawing.Size(47, 13);
-            this.lblMensaje.TabIndex = 51;
-            this.lblMensaje.Text = "Mensaje";
-            this.lblMensaje.Visible = false;
+            this.txtViajero.Location = new System.Drawing.Point(93, 95);
+            this.txtViajero.Name = "txtViajero";
+            this.txtViajero.Size = new System.Drawing.Size(121, 20);
+            this.txtViajero.TabIndex = 53;
+            this.txtViajero.Text = "N° Viajero";
             // 
             // label9
             // 
             this.label9.AutoSize = true;
             this.label9.BackColor = System.Drawing.Color.Transparent;
             this.label9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label9.Location = new System.Drawing.Point(34, 185);
+            this.label9.Location = new System.Drawing.Point(249, 185);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(78, 13);
             this.label9.TabIndex = 50;
@@ -173,18 +165,18 @@
             // 
             // txtObservaciones
             // 
-            this.txtObservaciones.Location = new System.Drawing.Point(118, 182);
+            this.txtObservaciones.Location = new System.Drawing.Point(333, 181);
             this.txtObservaciones.Name = "txtObservaciones";
-            this.txtObservaciones.Size = new System.Drawing.Size(761, 20);
+            this.txtObservaciones.Size = new System.Drawing.Size(546, 20);
             this.txtObservaciones.TabIndex = 49;
             // 
-            // cmbMetodoPago
+            // cmbMetPago
             // 
-            this.cmbMetodoPago.FormattingEnabled = true;
-            this.cmbMetodoPago.Location = new System.Drawing.Point(732, 134);
-            this.cmbMetodoPago.Name = "cmbMetodoPago";
-            this.cmbMetodoPago.Size = new System.Drawing.Size(147, 21);
-            this.cmbMetodoPago.TabIndex = 48;
+            this.cmbMetPago.FormattingEnabled = true;
+            this.cmbMetPago.Location = new System.Drawing.Point(732, 134);
+            this.cmbMetPago.Name = "cmbMetPago";
+            this.cmbMetPago.Size = new System.Drawing.Size(147, 21);
+            this.cmbMetPago.TabIndex = 48;
             // 
             // label8
             // 
@@ -239,6 +231,7 @@
             this.txtMonto.Name = "txtMonto";
             this.txtMonto.Size = new System.Drawing.Size(121, 20);
             this.txtMonto.TabIndex = 42;
+            this.txtMonto.Text = "$";
             // 
             // label5
             // 
@@ -310,13 +303,13 @@
             this.label10.TabIndex = 35;
             this.label10.Text = "Viajero";
             // 
-            // dgvColegiaturas
+            // dgvPagos
             // 
-            this.dgvColegiaturas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvColegiaturas.Location = new System.Drawing.Point(40, 240);
-            this.dgvColegiaturas.Name = "dgvColegiaturas";
-            this.dgvColegiaturas.Size = new System.Drawing.Size(862, 399);
-            this.dgvColegiaturas.TabIndex = 33;
+            this.dgvPagos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPagos.Location = new System.Drawing.Point(40, 240);
+            this.dgvPagos.Name = "dgvPagos";
+            this.dgvPagos.Size = new System.Drawing.Size(862, 464);
+            this.dgvPagos.TabIndex = 33;
             // 
             // panel1
             // 
@@ -328,71 +321,75 @@
             this.panel1.Size = new System.Drawing.Size(113, 113);
             this.panel1.TabIndex = 59;
             // 
-            // button5
+            // btnPDF
             // 
-            this.button5.BackColor = System.Drawing.Color.Transparent;
-            this.button5.BackgroundImage = global::Portal_Alebrije.Properties.Resources.pdf;
-            this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Location = new System.Drawing.Point(917, 240);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(75, 58);
-            this.button5.TabIndex = 58;
-            this.button5.UseVisualStyleBackColor = false;
+            this.btnPDF.BackColor = System.Drawing.Color.Transparent;
+            this.btnPDF.BackgroundImage = global::Portal_Alebrije.Properties.Resources.pdf;
+            this.btnPDF.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnPDF.FlatAppearance.BorderSize = 0;
+            this.btnPDF.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPDF.Location = new System.Drawing.Point(917, 240);
+            this.btnPDF.Name = "btnPDF";
+            this.btnPDF.Size = new System.Drawing.Size(75, 58);
+            this.btnPDF.TabIndex = 58;
+            this.btnPDF.UseVisualStyleBackColor = false;
+            this.btnPDF.Click += new System.EventHandler(this.btnPDF_Click);
             // 
-            // button4
+            // btnPagar
             // 
-            this.button4.BackColor = System.Drawing.Color.Transparent;
-            this.button4.BackgroundImage = global::Portal_Alebrije.Properties.Resources.pago;
-            this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Location = new System.Drawing.Point(917, 413);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(75, 58);
-            this.button4.TabIndex = 57;
-            this.button4.UseVisualStyleBackColor = false;
+            this.btnPagar.BackColor = System.Drawing.Color.Transparent;
+            this.btnPagar.BackgroundImage = global::Portal_Alebrije.Properties.Resources.pago;
+            this.btnPagar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnPagar.FlatAppearance.BorderSize = 0;
+            this.btnPagar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPagar.Location = new System.Drawing.Point(917, 413);
+            this.btnPagar.Name = "btnPagar";
+            this.btnPagar.Size = new System.Drawing.Size(75, 58);
+            this.btnPagar.TabIndex = 57;
+            this.btnPagar.UseVisualStyleBackColor = false;
+            this.btnPagar.Click += new System.EventHandler(this.btnPagar_Click);
             // 
-            // button3
+            // btnBuscar
             // 
-            this.button3.BackColor = System.Drawing.Color.Transparent;
-            this.button3.BackgroundImage = global::Portal_Alebrije.Properties.Resources.buscar;
-            this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Location = new System.Drawing.Point(917, 498);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(75, 58);
-            this.button3.TabIndex = 56;
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnBuscar.BackColor = System.Drawing.Color.Transparent;
+            this.btnBuscar.BackgroundImage = global::Portal_Alebrije.Properties.Resources.buscar;
+            this.btnBuscar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnBuscar.FlatAppearance.BorderSize = 0;
+            this.btnBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBuscar.Location = new System.Drawing.Point(917, 498);
+            this.btnBuscar.Name = "btnBuscar";
+            this.btnBuscar.Size = new System.Drawing.Size(75, 58);
+            this.btnBuscar.TabIndex = 56;
+            this.btnBuscar.UseVisualStyleBackColor = false;
+            this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
             // 
-            // button2
+            // btnGuardar
             // 
-            this.button2.BackColor = System.Drawing.Color.Transparent;
-            this.button2.BackgroundImage = global::Portal_Alebrije.Properties.Resources.guardar;
-            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Location = new System.Drawing.Point(917, 328);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 58);
-            this.button2.TabIndex = 55;
-            this.button2.UseVisualStyleBackColor = false;
+            this.btnGuardar.BackColor = System.Drawing.Color.Transparent;
+            this.btnGuardar.BackgroundImage = global::Portal_Alebrije.Properties.Resources.guardar;
+            this.btnGuardar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnGuardar.FlatAppearance.BorderSize = 0;
+            this.btnGuardar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGuardar.Location = new System.Drawing.Point(917, 328);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(75, 58);
+            this.btnGuardar.TabIndex = 55;
+            this.btnGuardar.UseVisualStyleBackColor = false;
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
-            // button1
+            // btnEliminar
             // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.BackgroundImage = global::Portal_Alebrije.Properties.Resources._return;
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(917, 581);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(71, 58);
-            this.button1.TabIndex = 29;
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.btnEliminar.BackColor = System.Drawing.Color.Transparent;
+            this.btnEliminar.BackgroundImage = global::Portal_Alebrije.Properties.Resources.elimina_usuario;
+            this.btnEliminar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnEliminar.FlatAppearance.BorderSize = 0;
+            this.btnEliminar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEliminar.Location = new System.Drawing.Point(917, 581);
+            this.btnEliminar.Name = "btnEliminar";
+            this.btnEliminar.Size = new System.Drawing.Size(71, 58);
+            this.btnEliminar.TabIndex = 29;
+            this.btnEliminar.UseVisualStyleBackColor = false;
+            this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
             // 
             // label11
             // 
@@ -405,23 +402,70 @@
             this.label11.TabIndex = 60;
             this.label11.Text = "PAGOS";
             // 
+            // button6
+            // 
+            this.button6.BackColor = System.Drawing.Color.Transparent;
+            this.button6.BackgroundImage = global::Portal_Alebrije.Properties.Resources._return;
+            this.button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button6.FlatAppearance.BorderSize = 0;
+            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button6.Location = new System.Drawing.Point(917, 646);
+            this.button6.Name = "button6";
+            this.button6.Size = new System.Drawing.Size(71, 58);
+            this.button6.TabIndex = 61;
+            this.button6.UseVisualStyleBackColor = false;
+            this.button6.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label12.Location = new System.Drawing.Point(37, 181);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(58, 13);
+            this.label12.TabIndex = 63;
+            this.label12.Text = "ID_Agente";
+            // 
+            // txtIdAgente
+            // 
+            this.txtIdAgente.Location = new System.Drawing.Point(101, 178);
+            this.txtIdAgente.Name = "txtIdAgente";
+            this.txtIdAgente.Size = new System.Drawing.Size(121, 20);
+            this.txtIdAgente.TabIndex = 62;
+            // 
+            // lblMensaje
+            // 
+            this.lblMensaje.AutoSize = true;
+            this.lblMensaje.BackColor = System.Drawing.Color.Transparent;
+            this.lblMensaje.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblMensaje.Location = new System.Drawing.Point(40, 215);
+            this.lblMensaje.Name = "lblMensaje";
+            this.lblMensaje.Size = new System.Drawing.Size(47, 13);
+            this.lblMensaje.TabIndex = 64;
+            this.lblMensaje.Text = "Mensaje";
+            this.lblMensaje.Visible = false;
+            // 
             // Pagos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1013, 651);
+            this.ClientSize = new System.Drawing.Size(1013, 716);
+            this.Controls.Add(this.lblMensaje);
+            this.Controls.Add(this.label12);
+            this.Controls.Add(this.txtIdAgente);
+            this.Controls.Add(this.button6);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.button5);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.btnPDF);
+            this.Controls.Add(this.btnPagar);
+            this.Controls.Add(this.btnBuscar);
+            this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.txtAnio);
-            this.Controls.Add(this.txtMatricula);
-            this.Controls.Add(this.lblMensaje);
+            this.Controls.Add(this.txtViajero);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.txtObservaciones);
-            this.Controls.Add(this.cmbMetodoPago);
+            this.Controls.Add(this.cmbMetPago);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.cmbEstatus);
             this.Controls.Add(this.label7);
@@ -435,16 +479,18 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtConcepto);
             this.Controls.Add(this.label10);
-            this.Controls.Add(this.dgvColegiaturas);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.dgvPagos);
+            this.Controls.Add(this.btnEliminar);
             this.Controls.Add(this.panel2);
             this.Cursor = System.Windows.Forms.Cursors.Hand;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Pagos";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Pagos";
+            this.Click += new System.EventHandler(this.button1_Click);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvColegiaturas)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPagos)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -457,13 +503,12 @@
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.TextBox txtAnio;
-        private System.Windows.Forms.TextBox txtMatricula;
-        private System.Windows.Forms.Label lblMensaje;
+        private System.Windows.Forms.TextBox txtViajero;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.TextBox txtObservaciones;
-        private System.Windows.Forms.ComboBox cmbMetodoPago;
+        private System.Windows.Forms.ComboBox cmbMetPago;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.ComboBox cmbEstatus;
         private System.Windows.Forms.Label label7;
@@ -477,12 +522,16 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtConcepto;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.DataGridView dgvColegiaturas;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.DataGridView dgvPagos;
+        private System.Windows.Forms.Button btnGuardar;
+        private System.Windows.Forms.Button btnBuscar;
+        private System.Windows.Forms.Button btnPagar;
+        private System.Windows.Forms.Button btnPDF;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Button button6;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.TextBox txtIdAgente;
+        private System.Windows.Forms.Label lblMensaje;
     }
 }

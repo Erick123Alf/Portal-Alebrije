@@ -464,40 +464,77 @@ SELECT COUNT(*) FROM Pagos;";
 
         private void ImprimirPagina(object sender, PrintPageEventArgs e)
         {
-            string[] columnas = { "Viajero", "Agente", "Concepto", "Mes", "Año", "Monto", "Vence", "Estatus", "Método" };
-            float ancho = e.MarginBounds.Width / (float)columnas.Length;
+            string[] columnas =
+            {
+                "Viajero", "Agente", "Concepto", "Mes", "Año",
+                "Monto", "Vence", "Estatus", "Método"
+            };
+            float[] pesos = { 0.13f, 0.08f, 0.22f, 0.08f, 0.07f, 0.10f, 0.11f, 0.10f, 0.11f };
+            float[] anchos = new float[columnas.Length];
+            const float altoEncabezado = 32f;
+            const float altoFila = 30f;
             float y = e.MarginBounds.Top;
 
-            using (var titulo = new Font("Arial", 14, FontStyle.Bold))
-            using (var negrita = new Font("Arial", 9, FontStyle.Bold))
-            using (var normal = new Font("Arial", 9))
+            for (int i = 0; i < anchos.Length; i++)
+                anchos[i] = e.MarginBounds.Width * pesos[i];
+
+            using (var titulo = new Font("Segoe UI", 14, FontStyle.Bold))
+            using (var encabezado = new Font("Segoe UI", 9.5f, FontStyle.Bold))
+            using (var normal = new Font("Segoe UI", 9.5f))
+            using (var texto = new SolidBrush(Color.FromArgb(34, 38, 58)))
+            using (var azul = new SolidBrush(Color.FromArgb(59, 91, 255)))
+            using (var blanco = new SolidBrush(Color.White))
+            using (var alterna = new SolidBrush(Color.FromArgb(240, 243, 255)))
+            using (var linea = new Pen(Color.FromArgb(226, 230, 242)))
             using (var formato = new StringFormat(StringFormatFlags.NoWrap))
             {
                 formato.Trimming = StringTrimming.EllipsisCharacter;
-                e.Graphics.DrawString("Viajes Alebrije - Pagos", titulo, Brushes.Black, e.MarginBounds.Left, y);
+                formato.LineAlignment = StringAlignment.Center;
+
+                e.Graphics.DrawString("Viajes Alebrije - Pagos", titulo, texto,
+                    e.MarginBounds.Left, y);
                 DibujarLogo(e.Graphics, e.MarginBounds);
                 y += 80;
 
-                for (int i = 0; i < columnas.Length; i++)
-                    e.Graphics.DrawString(columnas[i], negrita, Brushes.Black,
-                        new RectangleF(e.MarginBounds.Left + i * ancho, y, ancho, 18), formato);
-                y += 22;
+                e.Graphics.FillRectangle(azul, e.MarginBounds.Left, y,
+                    e.MarginBounds.Width, altoEncabezado);
 
-                while (filaImpresion < dgvPagos.Rows.Count && y + 18 <= e.MarginBounds.Bottom)
+                float x = e.MarginBounds.Left;
+                for (int i = 0; i < columnas.Length; i++)
                 {
+                    e.Graphics.DrawString(columnas[i], encabezado, blanco,
+                        new RectangleF(x + 7, y, anchos[i] - 14, altoEncabezado), formato);
+                    x += anchos[i];
+                }
+
+                y += altoEncabezado;
+
+                while (filaImpresion < dgvPagos.Rows.Count && y + altoFila <= e.MarginBounds.Bottom)
+                {
+                    if (filaImpresion % 2 == 1)
+                        e.Graphics.FillRectangle(alterna, e.MarginBounds.Left, y,
+                            e.MarginBounds.Width, altoFila);
+
+                    x = e.MarginBounds.Left;
                     for (int i = 0; i < columnas.Length; i++)
                     {
                         object valor = dgvPagos.Rows[filaImpresion].Cells[columnas[i]].Value;
-                        string texto = valor is DateTime fecha
+                        string contenido = valor is DateTime fecha
                             ? fecha.ToString("dd/MM/yyyy")
                             : Convert.ToString(valor);
-                        e.Graphics.DrawString(texto, normal, Brushes.Black,
-                            new RectangleF(e.MarginBounds.Left + i * ancho, y, ancho, 18), formato);
+
+                        e.Graphics.DrawString(contenido, normal, texto,
+                            new RectangleF(x + 7, y, anchos[i] - 14, altoFila), formato);
+                        x += anchos[i];
                     }
-                    y += 18;
+
+                    y += altoFila;
+                    e.Graphics.DrawLine(linea, e.MarginBounds.Left, y,
+                        e.MarginBounds.Right, y);
                     filaImpresion++;
                 }
             }
+
             e.HasMorePages = filaImpresion < dgvPagos.Rows.Count;
         }
 
