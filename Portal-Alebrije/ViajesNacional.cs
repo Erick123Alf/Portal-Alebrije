@@ -30,20 +30,22 @@ namespace Portal_Alebrije
             DoubleBuffered = true;
             ResizeRedraw = true;
             CrearControles();
+            LayoutAdaptativo.Configurar(this);
             VisibleChanged += (s, e) => { if (Visible) Cargar(); };
+            WindowState = FormWindowState.Maximized;
         }
 
         // ---------- Diseño ----------
         private void CrearControles()
         {
-            txtBuscar = new TextBox { Text = Ayuda, ForeColor = Color.Gray, Bounds = new Rectangle(600, 62, 180, 22) };
+            txtBuscar = new TextBox { Text = Ayuda, ForeColor = Color.Gray, Bounds = new Rectangle(600, 62, 180, 22), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             txtBuscar.Enter += (s, e) => { if (txtBuscar.Text == Ayuda) { txtBuscar.Text = ""; txtBuscar.ForeColor = Color.Black; } };
             txtBuscar.Leave += (s, e) => { if (txtBuscar.Text == "") { txtBuscar.ForeColor = Color.Gray; txtBuscar.Text = Ayuda; } };
             txtBuscar.TextChanged += (s, e) => Pintar();
             Controls.Add(txtBuscar);
 
-            tarjetas = new FlowLayoutPanel { Bounds = new Rectangle(12, 95, 505, 290), AutoScroll = true, BackColor = Color.Transparent };
-            ficha = new Panel { Bounds = new Rectangle(525, 98, 255, 225), BackColor = Color.White };
+            tarjetas = new FlowLayoutPanel { Bounds = new Rectangle(12, 95, 505, 290), AutoScroll = true, BackColor = Color.Transparent, Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
+            ficha = new Panel { Bounds = new Rectangle(525, 98, 255, 225), BackColor = Color.White, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             Redondear(ficha);
             Controls.Add(tarjetas);
             Controls.Add(ficha);
@@ -131,9 +133,15 @@ namespace Portal_Alebrije
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Destinos destinos = new Destinos();
-            destinos.Show();
-            this.Hide();
+            if (Owner != null)
+            {
+                Owner.Show();
+                Close();
+                return;
+            }
+
+            new Destinos().Show();
+            Close();
         }
 
         // ---------- Datos ----------
@@ -147,9 +155,9 @@ namespace Portal_Alebrije
                       FROM Destinos d ORDER BY d.IdDestino", null);
                 Pintar();
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("No se pudieron cargar los destinos: " + ex.Message);
+                MessageBox.Show("No se pudieron cargar los destinos.");
             }
         }
 
@@ -217,9 +225,12 @@ namespace Portal_Alebrije
             foreach (Control c in tarjeta.Controls) c.Click += elegir;
 
             // Clic derecho para eliminar
-            var menu = new ContextMenuStrip();
-            menu.Items.Add("Eliminar destino", null, (s, e) => Eliminar(fila));
-            tarjeta.ContextMenuStrip = menu;
+            if (SeguridadAdmin.UsuarioActualEsAdministrador)
+            {
+                var menu = new ContextMenuStrip();
+                menu.Items.Add("Eliminar destino", null, (s, e) => Eliminar(fila));
+                tarjeta.ContextMenuStrip = menu;
+            }
 
             tarjeta.Paint += (s, e) =>
             {
@@ -260,9 +271,9 @@ namespace Portal_Alebrije
 
             Button registrar = Boton("Registrar viajero", 14, 146, 227, 32, azul, (s, e) => Registrar(fila));
             registrar.ForeColor = Color.White;
+            ficha.Controls.Add(registrar);
             Button pdf = Boton("Crear PDF", 14, 185, 227, 32, Color.White, (s, e) => CrearPDF(fila));
             pdf.FlatAppearance.BorderSize = 1;
-            ficha.Controls.Add(registrar);
             ficha.Controls.Add(pdf);
         }
 
@@ -278,8 +289,9 @@ namespace Portal_Alebrije
 
         private void Regresar()
         {
-            new Form1().Show();
-            Hide();
+            if (Owner != null)
+                Owner.Show();
+            Close();
         }
 
         private void NuevoDestino()
@@ -287,24 +299,67 @@ namespace Portal_Alebrije
             using (var v = new Form
             {
                 Text = "Nuevo destino " + tipo.ToLower(),
-                ClientSize = new Size(300, 190),
+                ClientSize = new Size(500, 350),
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterParent,
                 MaximizeBox = false,
-                MinimizeBox = false
+                MinimizeBox = false,
+                BackColor = Color.White
             })
             {
+                v.Controls.Add(new Label
+                {
+                    Text = "Nuevo destino " + tipo.ToLower(),
+                    Font = new Font("Segoe UI", 18, FontStyle.Bold),
+                    ForeColor = Color.FromArgb(59, 91, 255),
+                    Location = new Point(24, 20),
+                    Size = new Size(452, 38)
+                });
+
                 string[] etiquetas = { "Nombre", "Estado o país", "Días", "Precio" };
                 var cajas = new TextBox[4];
                 for (int i = 0; i < 4; i++)
                 {
-                    v.Controls.Add(new Label { Text = etiquetas[i], Location = new Point(12, 18 + i * 32), AutoSize = true });
-                    cajas[i] = new TextBox { Bounds = new Rectangle(110, 15 + i * 32, 175, 22) };
+                    int y = 76 + i * 48;
+                    v.Controls.Add(new Label
+                    {
+                        Text = etiquetas[i],
+                        Font = new Font("Segoe UI", 9, FontStyle.Bold),
+                        Location = new Point(24, y),
+                        Size = new Size(125, 22)
+                    });
+                    cajas[i] = new TextBox
+                    {
+                        Bounds = new Rectangle(165, y - 3, 310, 26),
+                        Font = new Font("Segoe UI", 10)
+                    };
                     v.Controls.Add(cajas[i]);
                 }
-                var ok = new Button { Text = "Guardar", Bounds = new Rectangle(205, 150, 80, 28), DialogResult = DialogResult.OK };
-                v.Controls.Add(ok);
-                v.AcceptButton = ok;
+                var cancelar = new Button
+                {
+                    Text = "Cancelar",
+                    Bounds = new Rectangle(210, 285, 110, 38),
+                    DialogResult = DialogResult.Cancel,
+                    FlatStyle = FlatStyle.Flat,
+                    ForeColor = Color.FromArgb(59, 91, 255),
+                    BackColor = Color.White
+                };
+                cancelar.FlatAppearance.BorderColor = Color.FromArgb(59, 91, 255);
+                var guardar = new Button
+                {
+                    Text = "Guardar",
+                    Bounds = new Rectangle(340, 285, 135, 38),
+                    DialogResult = DialogResult.OK,
+                    FlatStyle = FlatStyle.Flat,
+                    ForeColor = Color.White,
+                    BackColor = Color.FromArgb(59, 91, 255)
+                };
+                guardar.FlatAppearance.BorderSize = 0;
+                v.Controls.Add(cancelar);
+                v.Controls.Add(guardar);
+                v.CancelButton = cancelar;
+                v.AcceptButton = guardar;
+                LayoutAdaptativo.Configurar(v);
                 if (v.ShowDialog(this) != DialogResult.OK) return;
 
                 if (cajas[0].Text.Trim() == "" || !int.TryParse(cajas[2].Text, out int dias) || dias < 1 ||
@@ -313,6 +368,8 @@ namespace Portal_Alebrije
                     MessageBox.Show("Escribe el nombre, los días y el precio.");
                     return;
                 }
+
+                if (!AutorizacionSuperusuario.SolicitarAlta(this, "un destino")) return;
 
                 if (Ejecutar("INSERT INTO Destinos (Nombre, Tipo, Estado, Dias, Precio) VALUES (@Nombre, @Tipo, @Estado, @Dias, @Precio)",
                         new SqlParameter("@Nombre", cajas[0].Text.Trim()), new SqlParameter("@Tipo", tipo),
@@ -324,12 +381,15 @@ namespace Portal_Alebrije
 
         private void Eliminar(DataRow fila)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "eliminar información")) return;
+
             if (Convert.ToInt32(fila["Viajeros"]) > 0)
             {
                 MessageBox.Show("No se puede eliminar: hay viajeros registrados en este destino.");
                 return;
             }
             if (MessageBox.Show("¿Eliminar " + fila["Nombre"] + "?", "Confirmar", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (!AutorizacionSuperusuario.Solicitar(this, "eliminar este destino nacional")) return;
 
             if (Ejecutar("DELETE FROM Destinos WHERE IdDestino = @Id", new SqlParameter("@Id", fila["IdDestino"])))
                 BeginInvoke(new Action(Cargar));
@@ -348,9 +408,9 @@ namespace Portal_Alebrije
                 }
                 return true;
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("Error en la base de datos: " + ex.Message);
+                MessageBox.Show("No se pudo completar la operación.");
                 return false;
             }
         }
@@ -461,9 +521,9 @@ namespace Portal_Alebrije
                     }
                     MessageBox.Show("PDF generado.");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    MessageBox.Show("No se pudo generar el PDF: " + ex.Message);
+                    MessageBox.Show("No se pudo generar el PDF.");
                 }
             }
         }

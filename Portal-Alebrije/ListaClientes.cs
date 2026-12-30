@@ -16,12 +16,16 @@ namespace Portal_Alebrije
         public ListaClientes()
         {
             InitializeComponent();
+            LayoutAdaptativo.Configurar(this);
+            LayoutAdaptativo.CentrarGrupoHorizontal(this, btnClientes, btnExcel, btnImportar, button2);
             DoubleBuffered = true;
             ResizeRedraw = true;
 
             btnClientes.Click -= btnClientes_Click; btnClientes.Click += btnClientes_Click;
             btnImportar.Click -= btnImportar_Click; btnImportar.Click += btnImportar_Click;
             btnExcel.Click -= btnExcel_Click; btnExcel.Click += btnExcel_Click;
+            WindowState = FormWindowState.Maximized;
+
         }
 
         private DataTable ConsultarClientes()
@@ -45,9 +49,9 @@ namespace Portal_Alebrije
             {
                 MostrarTabla(ConsultarClientes());
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("No se pudieron consultar los clientes: " + ex.Message);
+                MessageBox.Show("No se pudieron consultar los clientes.");
             }
         }
 
@@ -69,9 +73,9 @@ namespace Portal_Alebrije
                     }
                     MessageBox.Show("Excel creado correctamente.");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    MessageBox.Show("No se pudo crear el Excel: " + ex.Message);
+                    MessageBox.Show("No se pudo crear el archivo Excel.");
                 }
             }
         }
@@ -98,9 +102,9 @@ namespace Portal_Alebrije
                     }
                     MostrarTabla(datos.Tables[0]);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    MessageBox.Show("No se pudo importar el archivo: " + ex.Message);
+                    MessageBox.Show("No se pudo importar el archivo seleccionado.");
                 }
             }
         }
@@ -111,7 +115,8 @@ namespace Portal_Alebrije
             {
                 FormBorderStyle = FormBorderStyle.None,   // sin barra blanca
                 ClientSize = new Size(1013, 651),
-                StartPosition = FormStartPosition.CenterScreen
+                StartPosition = FormStartPosition.CenterScreen,
+                WindowState = FormWindowState.Maximized
             })
             {
                 ventana.Paint += (s, e) =>
@@ -223,6 +228,7 @@ namespace Portal_Alebrije
                 if (regresar.BackgroundImage == null) regresar.Text = "⟲";
                 ventana.Controls.Add(regresar);
 
+                LayoutAdaptativo.Configurar(ventana);
                 ventana.ShowDialog(this);
             }
         }
@@ -320,9 +326,9 @@ namespace Portal_Alebrije
                         documento.Print();
                         MessageBox.Show("PDF generado.");
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
-                        MessageBox.Show("No se pudo generar el PDF: " + ex.Message);
+                        MessageBox.Show("No se pudo generar el PDF.");
                     }
                 }
             }
@@ -407,14 +413,21 @@ namespace Portal_Alebrije
             else
             {
                 new Form1().Show();
-                this.Hide();
+                this.Close();
             }
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             Reportes reportes = new Reportes();
-            reportes.Show();
+            reportes.Show(this);
+            this.Hide();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            UserControl userControl = new UserControl();
+            userControl.Show();
             this.Hide();
         }
     }

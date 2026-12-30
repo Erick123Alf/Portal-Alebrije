@@ -13,9 +13,17 @@ namespace Portal_Alebrije
         public Clientes()
         {
             InitializeComponent();
+            LayoutAdaptativo.Configurar(this);
             this.DoubleBuffered = true;
             this.ResizeRedraw = true;
             btnPDF.Click -= btnPDF_Click; btnPDF.Click += btnPDF_Click;
+
+            if (!SeguridadAdmin.UsuarioActualEsAdministrador)
+            {
+                button3.Visible = false;
+            }
+
+            WindowState = FormWindowState.Maximized;
         }
 
         // ---------- Diseño ----------
@@ -64,6 +72,8 @@ namespace Portal_Alebrije
                 return;
             }
 
+            if (!AutorizacionSuperusuario.SolicitarAlta(this, "un cliente")) return;
+
             const string sql =
                 @"INSERT INTO Clientes (IdViajero, Nombres, Apellidos, Destino, FechaViaje)
                   VALUES (@Id, @Nombres, @Apellidos, @Destino, @Fecha)";
@@ -90,15 +100,17 @@ namespace Portal_Alebrije
             {
                 MessageBox.Show("Ya existe un cliente con ese ID de viajero.");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("No se pudo guardar: " + ex.Message);
+                MessageBox.Show("No se pudo guardar el cliente.");
             }
         }
 
         // ---------- Eliminar cliente ----------
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "eliminar información")) return;
+
             string id = txtIdViajero.Text.Trim();
             if (id == "")
             {
@@ -112,6 +124,7 @@ namespace Portal_Alebrije
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                 MessageBoxDefaultButton.Button2);
             if (respuesta != DialogResult.Yes) return;
+            if (!AutorizacionSuperusuario.Solicitar(this, "eliminar este cliente")) return;
 
             try
             {
@@ -138,9 +151,9 @@ namespace Portal_Alebrije
             {
                 MessageBox.Show("No se puede eliminar: el viajero tiene pagos registrados.");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("No se pudo eliminar: " + ex.Message);
+                MessageBox.Show("No se pudo eliminar el cliente.");
             }
         }
 
@@ -160,9 +173,9 @@ namespace Portal_Alebrije
                     adaptador.Fill(tabla);
                 }
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("No se pudieron consultar los clientes: " + ex.Message);
+                MessageBox.Show("No se pudieron consultar los clientes.");
                 return;
             }
 
@@ -267,9 +280,9 @@ namespace Portal_Alebrije
                         documento.Print();
                         MessageBox.Show("PDF generado.");
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
-                        MessageBox.Show("No se pudo generar el PDF: " + ex.Message);
+                        MessageBox.Show("No se pudo generar el PDF.");
                     }
                 }
             }
@@ -325,7 +338,7 @@ namespace Portal_Alebrije
             else
             {
                 new Form1().Show();
-                this.Hide();
+                this.Close();
             }
         }
     }

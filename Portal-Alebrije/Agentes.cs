@@ -17,6 +17,7 @@ namespace Portal_Alebrije
         public Agentes()
         {
             InitializeComponent();
+            LayoutAdaptativo.Configurar(this);
 
             // NUEVO
             this.DoubleBuffered = true;
@@ -25,6 +26,14 @@ namespace Portal_Alebrije
             cmbEstatus.Items.AddRange(new object[] { "Activo", "Inactivo" });
             cmbEstatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstatus.SelectedIndex = 0;
+
+            if (!SeguridadAdmin.UsuarioActualEsAdministrador)
+            {
+                button3.Visible = false;
+                button4.Visible = false;
+            }
+
+            WindowState = FormWindowState.Maximized;
         }
 
         private GraphicsPath RoundedRect(Rectangle r, int radius)
@@ -43,6 +52,27 @@ namespace Portal_Alebrije
         {
             base.OnResize(e);
             Region = new Region(RoundedRect(new Rectangle(0, 0, Width, Height), 20));
+            AcomodarBotones();
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            AcomodarBotones();
+        }
+
+        // Coloca eliminar y guardar abajo a la derecha, encima de la palomita
+        private void AcomodarBotones()
+        {
+            if (button3 == null || button4 == null) return;
+
+            // Disquete
+            button4.Left = ClientSize.Width - button4.Width - 20;
+            button4.Top = ClientSize.Height - button4.Height - 90;
+
+            // Eliminar
+            button3.Left = ClientSize.Width - button3.Width - 20;
+            button3.Top = button4.Top - button3.Height - 15;
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -75,17 +105,40 @@ namespace Portal_Alebrije
         // NUEVO: disquete
         private void btnActualizar_Click(object sender, EventArgs e)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "modificar información")) return;
+
             Ejecutar(@"UPDATE Agentes SET Nombres = @Nombres, Apellidos = @Apellidos,
                        Telefono = @Telefono, Estatus = @Estatus WHERE IdAgente = @Id",
                      true, "Agente actualizado.");
         }
 
         // NUEVO: eliminar
+        private bool HayAgentes()
+        {
+            using (SqlConnection conexion = Conexion.ObtenerConexion())
+            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Agentes", conexion))
+            {
+                conexion.Open();
+                return (int)cmd.ExecuteScalar() > 0;
+            }
+        }
+
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "eliminar información")) return;
+
+            if (!HayAgentes())
+            {
+                MessageBox.Show("No existe ningún agente por eliminar.", "Aviso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             if (MessageBox.Show("¿Seguro que quieres eliminar este agente?", "Confirmar",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+
+            if (!AutorizacionSuperusuario.Solicitar(this, "eliminar este agente")) return;
 
             Ejecutar("DELETE FROM Agentes WHERE IdAgente = @Id", false, "Agente eliminado.");
         }
@@ -98,6 +151,9 @@ namespace Portal_Alebrije
                 MessageBox.Show("El ID de agente debe ser un número.");
                 return;
             }
+
+            if (sql.TrimStart().StartsWith("INSERT", StringComparison.OrdinalIgnoreCase) &&
+                !AutorizacionSuperusuario.SolicitarAlta(this, "un agente")) return;
 
             if (validarTodo &&
                 (string.IsNullOrWhiteSpace(txtNombres.Text) ||
@@ -137,9 +193,9 @@ namespace Portal_Alebrije
             {
                 MessageBox.Show("Ya existe un agente con ese ID.");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("Error en la base de datos: " + ex.Message);
+                MessageBox.Show("No se pudo completar la operación. Comprueba los datos e inténtalo de nuevo.");
             }
         }
 
@@ -178,9 +234,15 @@ namespace Portal_Alebrije
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Form1 form1 = new Form1();
-            form1.Show();
-            this.Hide();
+            if (Owner != null)
+            {
+                Owner.Show();
+                Close();
+                return;
+            }
+
+            new Form1().Show();
+            Close();
         }
     }
 }

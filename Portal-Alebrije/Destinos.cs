@@ -16,8 +16,11 @@ namespace Portal_Alebrije
         public Destinos()
         {
             InitializeComponent();
+            LayoutAdaptativo.Configurar(this);
+            LayoutAdaptativo.CentrarGrupoHorizontal(this, button2, button3);
             this.DoubleBuffered = true;
             this.ResizeRedraw = true;
+            WindowState = FormWindowState.Maximized;
         }
 
         private GraphicsPath RoundedRect(Rectangle r, int radius)
@@ -80,22 +83,28 @@ namespace Portal_Alebrije
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Form1 form1 = new Form1();
-            form1.Show();
-            this.Hide();
+            if (Owner != null)
+            {
+                Owner.Show();
+                Close();
+                return;
+            }
+
+            new Form1().Show();
+            Close();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
             ViajesInternacional viajesInternacionales = new ViajesInternacional();
-            viajesInternacionales.Show();
+            viajesInternacionales.Show(this);
             this.Hide();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             ViajesNacional viajesNacionales = new ViajesNacional();
-            viajesNacionales.Show();
+            viajesNacionales.Show(this);
             this.Hide();
         }
     }

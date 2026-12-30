@@ -2,13 +2,13 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 ; Non-commercial use only.
 
-#define MyAppName "Portal-Alebrije"
-#define MyAppVersion "1.0"
+#define MyAppName "Portal_Alebrije"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "Alfrick Tecnologias"
 #define MyAppURL "https://www.example.com/"
 #define MyAppExeName "Portal-Alebrije.exe"
-#define MyAppAssocName MyAppName + " File"
-#define MyAppAssocExt ".myp"
+#define MyAppAssocName MyAppName + " "
+#define MyAppAssocExt ".exe"
 #define MyAppAssocKey StringChange(MyAppAssocName, " ", "") + MyAppAssocExt
 #define DoubleAmp(Value) StringChange(Value, "&", "&&")
 #define EscapeConstArgument(Value) StringChange(StringChange(StringChange(Value, "%", "%25"), ",", "%2c"), "}", "%7d")
@@ -16,7 +16,7 @@
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{5B4CAC5B-8FA9-452F-B694-5DC99911CCEC}
+AppId={{0D1EC605-98F2-4044-93E6-E17297400D55}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 ;AppVerName={cm:NameAndVersion,{#EscapeConstArgument(MyAppName)},{#EscapeConstArgument(MyAppVersion)}}
@@ -34,20 +34,62 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Uncomment the following line to use a 64-bit installer.
 ;SetupArchitecture=x64
 ChangesAssociations=yes
+DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only).
 ;PrivilegesRequired=lowest
-OutputDir=E:\Otros\Trabajos\Portal-Alebrije
-OutputBaseFilename=portal-alebrije
+OutputDir=E:\Otros\Trabajos
+OutputBaseFilename=Portal_Alebrije
 SetupIconFile=E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\Resources\ALEBRIJE.ico
 SolidCompression=yes
-WizardStyle=modern dynamic
+WizardStyle=modern stellar
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
 [Files]
-Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Debug\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ClosedXML.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ClosedXML.Parser.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ClosedXML.Parser.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ClosedXML.pdb"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ClosedXML.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\DocumentFormat.OpenXml.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\DocumentFormat.OpenXml.Framework.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\DocumentFormat.OpenXml.Framework.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\DocumentFormat.OpenXml.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.DataSet.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.DataSet.pdb"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.DataSet.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.pdb"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelDataReader.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelNumberFormat.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\ExcelNumberFormat.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Microsoft.Bcl.HashCode.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Microsoft.Bcl.HashCode.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Portal-Alebrije.application"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Portal-Alebrije.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Portal-Alebrije.exe.config"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Portal-Alebrije.exe.manifest"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\Portal-Alebrije.pdb"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\RBush.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\RBush.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\SixLabors.Fonts.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\SixLabors.Fonts.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Buffers.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Buffers.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Memory.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Memory.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Numerics.Vectors.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Numerics.Vectors.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Runtime.CompilerServices.Unsafe.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.Runtime.CompilerServices.Unsafe.xml"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.ValueTuple.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\x64\Release\System.ValueTuple.xml"; DestDir: "{app}"; Flags: ignoreversion
 Source: "E:\Otros\Trabajos\Portal-Alebrije\Portal-Alebrije\bin\PortalDB.sql"; DestDir: "{app}"; Flags: ignoreversion
 Source: "E:\Programas\Otros\SqlLocalDB.msi"; DestDir: "{app}"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files.
@@ -59,7 +101,8 @@ Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\DefaultIcon"; ValueType: s
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#DoubleAmp(MyAppName)}}"; Flags: nowait postinstall skipifsilent

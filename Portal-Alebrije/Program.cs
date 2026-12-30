@@ -21,7 +21,30 @@ namespace Portal_Alebrije
                 splash.ShowDialog();
             }
 
+            using (var politicas = new Politicas())
+            {
+                if (politicas.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+
+            try
+            {
+                SeguridadAdmin.PrepararAlmacen();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("No se pudo preparar el acceso de administrador.");
+                return;
+            }
+
+            using (var acceso = new AccesoAdministrador())
+            {
+                if (acceso.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+
             Application.Run(new Form1());       
         }
+
     }
 }

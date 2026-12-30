@@ -36,12 +36,15 @@ namespace Portal_Alebrije
             lblMensaje.Text = "Selecciona el periodo del reporte.";
             lblMensaje.ForeColor = Texto;
 
-            // Conecta el botón existente del diseñador; no crea otro botón.
             btnBuscarPago.Click -= btnBuscarPago_Click;
             btnBuscarPago.Click += btnBuscarPago_Click;
 
-            Load += (s, e) => CargarReporte(false);
-            Resize += (s, e) => AlinearEtiquetasFechas();
+            Load += (s, e) =>
+            {
+                CargarReporte(false);
+                AlinearVentana();
+            };
+            Resize += (s, e) => AlinearVentana();
 
             button7.Click += (s, e) => Application.Exit();
             button8.Click += (s, e) =>
@@ -53,7 +56,96 @@ namespace Portal_Alebrije
             button9.Click += (s, e) => WindowState = FormWindowState.Minimized;
             button1.Click += button1_Click;
 
+            WindowState = FormWindowState.Maximized;
+            AlinearVentana();
+        }
+
+        private void AlinearVentana()
+        {
+            if (ClientSize.Width <= 1 || ClientSize.Height <= 1)
+                return;
+
+            panel2.Bounds = new Rectangle(0, 0, ClientSize.Width, 48);
+            panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            label6.AutoSize = true;
+            label6.Location = new Point(
+                Math.Max(0, (panel2.ClientSize.Width - label6.Width) / 2),
+                6);
+
+            int margen = Math.Max(24, ClientSize.Width / 30);
+            int panelDerecho = ClientSize.Width / 7;
+            if (panelDerecho < 150) panelDerecho = 150;
+            if (panelDerecho > 210) panelDerecho = 210;
+            int separacion = Math.Max(12, margen / 2);
+            int tablaIzquierda = margen;
+            int tablaDerecha = panelDerecho + separacion;
+            int tablaAncho = Math.Max(300, ClientSize.Width - tablaIzquierda - tablaDerecha);
+
+            int barraSuperior = panel2.Bottom + 34;
+            int barraInferior = Math.Max(110, ClientSize.Height / 6);
+
+            dgvReporte.Bounds = new Rectangle(
+                tablaIzquierda,
+                barraSuperior,
+                tablaAncho,
+                Math.Max(220, ClientSize.Height - barraSuperior - barraInferior));
+            dgvReporte.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
+                                AnchorStyles.Left | AnchorStyles.Right;
+
+            int derechoIzquierda = dgvReporte.Right + separacion;
+            int derechoAncho = Math.Min(panelDerecho,
+                ClientSize.Width - derechoIzquierda - margen);
+            if (derechoAncho < 120)
+                derechoAncho = 120;
+
+            dtpInicio.Size = new Size(derechoAncho, 26);
+            dtpInicio.Location = new Point(derechoIzquierda, barraSuperior + 34);
+            dtpInicio.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            dtpFin.Size = dtpInicio.Size;
+            dtpFin.Location = new Point(derechoIzquierda, dtpInicio.Bottom + 45);
+            dtpFin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
             AlinearEtiquetasFechas();
+
+            panel1.Size = new Size(Math.Min(150, derechoAncho), Math.Min(150, derechoAncho));
+            panel1.Location = new Point(
+                derechoIzquierda + (derechoAncho - panel1.Width) / 2,
+                dtpFin.Bottom + 32);
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            int botonesBase = ClientSize.Height - 82;
+            int accionesAncho = 190;
+            int accionesIzquierda = ClientSize.Width - margen - accionesAncho;
+
+            button1.Bounds = new Rectangle(margen, botonesBase, 64, 58);
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+
+            btnBuscarPago.Bounds = new Rectangle(
+                accionesIzquierda, botonesBase, 64, 58);
+            btnBuscarPago.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            button2.Bounds = new Rectangle(
+                accionesIzquierda + 74, botonesBase, 64, 58);
+            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            lblMensaje.Bounds = new Rectangle(
+                button1.Right + 18,
+                botonesBase + 18,
+                Math.Max(200, accionesIzquierda - button1.Right - 36),
+                32);
+            lblMensaje.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            button9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            button9.Location = new Point(panel2.ClientSize.Width - 145, 0);
+            button8.Location = new Point(panel2.ClientSize.Width - 97, 0);
+            button7.Location = new Point(panel2.ClientSize.Width - 49, 0);
+
+            Invalidate();
         }
 
         private GraphicsPath RoundedRect(Rectangle rectangulo, int radio)
@@ -213,11 +305,11 @@ namespace Portal_Alebrije
                 lblMensaje.Text = "Se encontraron " + tabla.Rows.Count + " " + sustantivo
                     + ". Total: " + total.ToString("N2");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
                 dgvReporte.DataSource = null;
                 lblMensaje.ForeColor = Color.Firebrick;
-                lblMensaje.Text = "No se pudo generar el reporte: " + ex.Message;
+                lblMensaje.Text = "No se pudo generar el reporte. Inténtalo más tarde.";
             }
         }
 

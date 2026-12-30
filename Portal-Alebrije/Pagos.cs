@@ -23,6 +23,7 @@ namespace Portal_Alebrije
         public Pagos()
         {
             InitializeComponent();
+            LayoutAdaptativo.Configurar(this);
             DoubleBuffered = true;
             ResizeRedraw = true;
 
@@ -47,20 +48,29 @@ namespace Portal_Alebrije
             lblMensaje.Dock = DockStyle.None;
             lblMensaje.AutoSize = true;
             lblMensaje.Visible = true;
-            lblMensaje.Location = new Point(36, 214);
-            lblMensaje.ForeColor = Color.Black;
+            lblMensaje.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             lblMensaje.BackColor = Color.Transparent;
             lblMensaje.BringToFront();
             lblMensaje.Text = "Listo.";
 
-            // Conexion de botones (el -= evita que se ejecuten dos veces)
+            AlinearMensaje();
+            Resize += (s, e) => AlinearMensaje();
+
+            // Conecta el botón existente del diseñador
             btnBuscar.Click -= btnBuscar_Click; btnBuscar.Click += btnBuscar_Click;
             btnGuardar.Click -= btnGuardar_Click; btnGuardar.Click += btnGuardar_Click;
             btnPagar.Click -= btnPagar_Click; btnPagar.Click += btnPagar_Click;
             btnEliminar.Click -= btnEliminar_Click; btnEliminar.Click += btnEliminar_Click;
             btnPDF.Click -= btnPDF_Click; btnPDF.Click += btnPDF_Click;
 
+            if (!SeguridadAdmin.UsuarioActualEsAdministrador)
+            {
+                btnPagar.Visible = false;
+                btnEliminar.Visible = false;
+            }
+
             Load += (s, e) => CargarPagos("");
+            WindowState = FormWindowState.Maximized;
         }
 
         private static void LlenarCombo(ComboBox combo, params string[] opciones)
@@ -76,6 +86,17 @@ namespace Portal_Alebrije
             caja.Text = texto;
             caja.Enter += (s, e) => { if (caja.Text == texto) caja.Clear(); };
             caja.Leave += (s, e) => { if (caja.Text.Trim() == "") caja.Text = texto; };
+        }
+
+        private void AlinearMensaje()
+        {
+            if (dgvPagos == null || lblMensaje == null)
+                return;
+
+            lblMensaje.Location = new Point(
+                dgvPagos.Left,
+                Math.Max(0, dgvPagos.Top - lblMensaje.Height - 8));
+            lblMensaje.Anchor = AnchorStyles.Left | AnchorStyles.Top;
         }
 
         // Verde si el movimiento salio bien, rojo si no
@@ -227,9 +248,9 @@ namespace Portal_Alebrije
                 }
                 dgvPagos.DataSource = tabla;
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                Mostrar("No se pudieron cargar los pagos: " + ex.Message);
+                Mostrar("No se pudieron cargar los pagos.");
             }
         }
 
@@ -266,6 +287,8 @@ namespace Portal_Alebrije
                 agente = idAgente;
             }
 
+            if (!AutorizacionSuperusuario.SolicitarAlta(this, "un pago")) return;
+
             const string sql =
                 @"INSERT INTO Pagos (IdViajero, Concepto, Mes, Anio, Monto, FechaVencimiento,
                                      Estatus, MetodoPago, Observaciones, IdAgente)
@@ -296,7 +319,6 @@ namespace Portal_Alebrije
                 txtObservaciones.Clear();
                 CargarPagos(Viajero());
 
-                // Genera el PDF en la carpeta Documentos
                 string nombre = string.Join("_", Viajero().Split(Path.GetInvalidFileNameChars()));
                 string ruta = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
@@ -311,15 +333,17 @@ namespace Portal_Alebrije
             {
                 Mostrar("El viajero o el agente no están registrados.");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                Mostrar("No se pudo guardar: " + ex.Message);
+                Mostrar("No se pudo guardar el pago.");
             }
         }
 
         // ---------- Marcar como pagado (icono del dinero) ----------
         private void btnPagar_Click(object sender, EventArgs e)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "modificar información")) return;
+
             if (dgvPagos.CurrentRow == null)
             {
                 Mostrar("Selecciona un pago de la tabla.");
@@ -345,15 +369,17 @@ namespace Portal_Alebrije
                 CargarPagos(Viajero());
                 Mostrar("Pago " + idPago + " marcado como PAGADO.", true);
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                Mostrar("No se pudo actualizar: " + ex.Message);
+                Mostrar("No se pudo actualizar el pago.");
             }
         }
 
         // ---------- Eliminar pago ----------
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            if (AutorizacionSuperusuario.BloquearAgente(this, "eliminar información")) return;
+
             if (dgvPagos.CurrentRow == null)
             {
                 Mostrar("Selecciona un pago de la tabla.");
@@ -365,6 +391,7 @@ namespace Portal_Alebrije
             if (MessageBox.Show("¿Seguro que quieres eliminar el pago " + idPago + "?",
                     "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (!AutorizacionSuperusuario.Solicitar(this, "eliminar este pago")) return;
 
             // Si la tabla queda vacía, el siguiente IdPago vuelve a 0.
             // Si aún hay pagos, el consecutivo sigue después del IdPago más alto que quede.
@@ -397,9 +424,9 @@ SELECT COUNT(*) FROM Pagos;";
                     ? "Pago eliminado. El siguiente registro empezará en 0."
                     : "Pago eliminado.", true);
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                Mostrar("No se pudo eliminar: " + ex.Message);
+                Mostrar("No se pudo eliminar el pago.");
             }
         }
 
@@ -443,9 +470,9 @@ SELECT COUNT(*) FROM Pagos;";
                     documento.Print();
                     return true;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    Mostrar("No se pudo generar el PDF: " + ex.Message);
+                    Mostrar("No se pudo generar el PDF.");
                     return false;
                 }
             }
@@ -587,8 +614,15 @@ SELECT COUNT(*) FROM Pagos;";
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (Owner != null)
+            {
+                Owner.Show();
+                Close();
+                return;
+            }
+
             new Form1().Show();
-            Hide();
+            Close();
         }
     }
 }
